@@ -5,26 +5,16 @@ package domain;
  */
 public class Motorcycle extends Vehicle {
 
-    private static final long serialVersionUID = 1L;
-    private static final double HOURLY_RATE = 1.5;
-
-    /**
-     * Creates a new Motorcycle instance.
-     *
-     * @param licensePlate vehicle license plate
-     * @param brand        motorcycle brand
-     * @param driverName   driver name
-     */
     public Motorcycle(String licensePlate, String brand, String driverName) {
         super(licensePlate, brand, driverName);
     }
 
     @Override
     public double calculateParkingRate(int hours) {
-        if (hours < 0) {
-            throw new IllegalArgumentException("Hours cannot be negative.");
+        if (hours <= 0) {
+            return 1.5; // Minimum 1-hour charge
         }
-        return Math.max(1, hours) * HOURLY_RATE;
+        return hours * 1.5;
     }
 
     @Override
