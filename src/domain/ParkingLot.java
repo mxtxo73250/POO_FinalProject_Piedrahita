@@ -35,10 +35,7 @@ public class ParkingLot {
         Ticket ticket = findTicketByPlate(licensePlate);
         
         if (ticket != null) {
-            ticket.setCheckOutTime(checkOutTime); // Actualiza la hora de salida
-            int hours = ticket.CalculateDuration(); // Resta las horas
-            double totalFee = ticket.getVehicle().calculateParkingRate(hours); // Polimorfismo puro
-            
+            double totalFee = ticket.closeTicket(checkOutTime);
             activeTickets.remove(ticket); // Lo saca de los carros actualmente estacionados
             return totalFee;
         }
