@@ -10,14 +10,6 @@ public class Truck extends Vehicle {
     }
 
     @Override
-    public double calculateParkingRate(int hours) {
-        if (hours <= 0) {
-            return 3.5; // Minimum 1-hour charge
-        }
-        return hours * 3.5;
-    }
-
-    @Override
     public String getVehicleType() {
         return "Truck";
     }

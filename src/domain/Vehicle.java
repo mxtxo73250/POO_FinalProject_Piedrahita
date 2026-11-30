@@ -10,6 +10,7 @@ public abstract class Vehicle implements Serializable {
     private String licensePlate;
     private String brand;
     private String driverName;
+    private boolean active = true; // false = desactivado (tiene historial pero ya no se usa)
 
     /**
      * Creates a new vehicle with its plate, brand, and driver name.
@@ -50,10 +51,23 @@ public abstract class Vehicle implements Serializable {
         }
     }
 
+    public boolean isActive() {
+        return active;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
+
     /**
-     * Calculates the parking fee based on the number of hours.
+     * Calculates the parking fee: hours (minimum 1) times the rate per hour.
      */
-    public abstract double calculateParkingRate(int hours);
+    public double calculateParkingRate(int hours, double ratePerHour) {
+        if (hours <= 0) {
+            hours = 1; // mínimo 1 hora
+        }
+        return hours * ratePerHour;
+    }
 
     /**
      * Returns the type name of the vehicle.

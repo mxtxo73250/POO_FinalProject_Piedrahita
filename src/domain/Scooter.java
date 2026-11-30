@@ -10,14 +10,6 @@ public class Scooter extends Vehicle {
     }
 
     @Override
-    public double calculateParkingRate(int hours) {
-        if (hours <= 0) {
-            return 1.0; // Minimum 1-hour charge
-        }
-        return hours * 1.0;
-    }
-
-    @Override
     public String getVehicleType() {
         return "Scooter";
     }
