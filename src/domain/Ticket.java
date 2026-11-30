@@ -1,29 +1,26 @@
 package domain;
 
 import java.io.Serializable;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
-/**
- * Represents a parking ticket for a vehicle stay.
- */
 public class Ticket implements Serializable {
 
     private static int counterId = 1;
 
     private String ticketId;
     private Vehicle vehicle;
-    private int checkInTime;
-    private int checkOutTime;
+    private LocalDateTime checkInTime;
+    private LocalDateTime checkOutTime; // null mientras el vehículo siga adentro
+    private double ratePerHour; // tarifa vigente al ingreso
     private double totalFee;
-    private String status;
+    private String status; // "ACTIVE" o "CLOSED"
 
-    /**
-     * Creates an active ticket when a vehicle enters the parking lot.
-     */
-    public Ticket(Vehicle vehicle, int checkInTime) {
+    public Ticket(Vehicle vehicle, LocalDateTime checkInTime) {
         this.ticketId = "T-" + counterId++;
         this.vehicle = vehicle;
         this.checkInTime = checkInTime;
-        this.checkOutTime = -1;
+        this.checkOutTime = null;
         this.totalFee = 0.0;
         this.status = "ACTIVE";
     }
@@ -36,18 +33,27 @@ public class Ticket implements Serializable {
         return vehicle;
     }
 
-    public int getCheckInTime() {
+    public LocalDateTime getCheckInTime() {
         return checkInTime;
     }
 
-    public int getCheckOutTime() {
+    public LocalDateTime getCheckOutTime() {
         return checkOutTime;
     }
 
-    public void setCheckOutTime(int checkOutTime) {
-        if (checkOutTime >= checkInTime) {
-            this.checkOutTime = checkOutTime;
+    public void setCheckOutTime(LocalDateTime checkOutTime) {
+        if (checkOutTime.isBefore(checkInTime)) {
+            throw new IllegalArgumentException("La salida no puede ser antes de la entrada");
         }
+        this.checkOutTime = checkOutTime;
+    }
+
+    public double getRatePerHour() {
+        return ratePerHour;
+    }
+
+    public void setRatePerHour(double ratePerHour) {
+        this.ratePerHour = ratePerHour;
     }
 
     public double getTotalFee() {
@@ -68,19 +74,15 @@ public class Ticket implements Serializable {
         this.status = status;
     }
 
-    /**
-     * Calculates the duration of the stay in hours.
-     */
+    // Horas a cobrar: se cobra por hora iniciada (2h30min cuenta como 3 horas)
     public int calculateDuration() {
-        if (checkOutTime < checkInTime) {
-            return 0;
+        if (checkOutTime == null) {
+            return 0; // todavía no ha salido
         }
-        return checkOutTime - checkInTime;
+        long minutes = Duration.between(checkInTime, checkOutTime).toMinutes();
+        return (int) Math.max(1, Math.ceil(minutes / 60.0));
     }
 
-    /**
-     * Updates the static counter so loaded tickets do not repeat IDs.
-     */
     public static void updateCounter(int nextId) {
         if (nextId > counterId) {
             counterId = nextId;
