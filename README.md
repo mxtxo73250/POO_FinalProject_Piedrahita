@@ -4,7 +4,7 @@ Proyecto final de Programación Orientada a Objetos (Java).
 
 **Integrantes:**
 - Sergio
-- _[Nombre del compañero]_
+- Mateo
 
 ## Descripción
 
